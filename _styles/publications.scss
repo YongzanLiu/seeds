@@ -24,15 +24,72 @@
   text-align: left;
 }
 
+.publication-navigation {
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--light-gray);
+}
+
 .publication-years {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 20px;
-  margin: 0 0 32px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--light-gray);
+  margin: 0;
   font-size: 17px;
   line-height: 1.6;
+}
+
+.publication-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+  margin-top: 16px;
+}
+
+.publication-filter {
+  min-height: 40px;
+  padding: 6px 16px;
+  border: 1px solid var(--light-gray);
+  border-radius: 999px;
+  background: var(--background-alt);
+  color: var(--dark-gray);
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.5;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--primary);
+    color: var(--text);
+  }
+
+  &[aria-pressed="true"] {
+    border-color: #075985;
+    background: #075985;
+    color: #ffffff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+.publication-filter-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.publications-page [hidden] {
+  display: none !important;
 }
 
 .publication-year {
@@ -68,12 +125,13 @@
       font-size: 16px;
     }
 
-    & + .publication-entry {
+    &:not([hidden]) ~ .publication-entry:not([hidden]) {
       padding-top: 20px;
       border-top: 1px solid var(--light-gray);
     }
 
-    &:last-child {
+    &:last-child,
+    &.publication-entry-last {
       padding-bottom: 0;
     }
   }

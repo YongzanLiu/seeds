@@ -1,10 +1,21 @@
 {% assign publication_years = site.data.publications | group_by: "year" | sort: "name" | reverse %}
 
-<nav class="publication-years" aria-label="Publication years">
-  {% for year in publication_years %}
-    <a href="#publications-{{ year.name }}">{{ year.name }}</a>
-  {% endfor %}
-</nav>
+<div class="publication-navigation">
+  <nav class="publication-years" aria-label="Publication years">
+    {% for year in publication_years %}
+      <a href="#publications-{{ year.name }}">{{ year.name }}</a>
+    {% endfor %}
+  </nav>
+  <div class="publication-filters" role="group" aria-label="Filter publications by type" hidden>
+    <button type="button" class="publication-filter" data-publication-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="publication-filter" data-publication-filter="book" aria-pressed="false">Book</button>
+    <button type="button" class="publication-filter" data-publication-filter="journal" aria-pressed="false">Journal</button>
+    <button type="button" class="publication-filter" data-publication-filter="conference" aria-pressed="false">Conference</button>
+    <button type="button" class="publication-filter" data-publication-filter="thesis" aria-pressed="false">Thesis</button>
+    <button type="button" class="publication-filter" data-publication-filter="patent" aria-pressed="false">Patent</button>
+  </div>
+  <p class="publication-filter-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
 
 {% assign publication_number = 1 %}
 {% for year in publication_years %}
@@ -28,7 +39,7 @@
             {% assign publication_type = "book" %}
             {% assign publication_label = "Book" %}
         {% endcase %}
-        <li class="publication-entry">
+        <li class="publication-entry" data-publication-type="{{ publication_type }}">
           <a class="publication-title" href="{{ paper.link | escape }}">{{ paper.title | escape }}</a>
           <div class="publication-authors">
             {{ paper.authors | join: ", " | escape }}
