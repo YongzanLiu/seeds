@@ -1,5 +1,21 @@
 [
   {
+    "year": 2026,
+    "date": "2026-12-02",
+    "text": "Two papers led by our PhD students were accepted for publication in SPE Journal on the same day:",
+    "featured": true,
+    "papers": [
+      {
+        "lead": "Wenyu Wang",
+        "title": "Hydraulic Fracture Geometry Inversion from Pre-Hit Low-Frequency Distributed Acoustic Sensing Data for Characterizing Fracture Propagation Dynamics"
+      },
+      {
+        "lead": "Kuan Yang",
+        "title": "Mechanistic Interpretation of Branching-Type LF-DAS Signals During Hydraulic Fracturing: The Role of Cement-Sheath Fracture Deformation"
+      }
+    ]
+  },
+  {
   "year": 2026,
   "date": "2026-11-03",
   "text": "Our paper, Transient Temperature Responses in Hydraulically Fractured Enhanced Geothermal Systems: Implications for DTS-Based Fracture Inflow Diagnostics, has been accepted for publication in SPE Journal.",

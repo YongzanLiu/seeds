@@ -7,9 +7,10 @@ Each entry has:
 - `year`: the same four-digit year, used to group the News page.
 - `text`: a short, plain-text announcement.
 - `featured`: `true` to consider it for the homepage, or `false` for the News page only.
+- `papers` (optional): an array of objects with `lead` and `title`; each paper starts on a separate line beneath the announcement.
 - `url` (optional): a related paper, project, or activity, using either an absolute HTTPS URL or a site-relative path.
 
-The homepage shows the two most recent featured entries, sorted by date.
+The homepage shows up to five of the most recent featured entries, sorted by date.
 It displays a single entry when only one is featured, and hides the whole
 Latest News block when none are featured. Entries with the same date retain
 the reverse of their source order after sorting; use distinct dates when order matters.

@@ -7,3 +7,6 @@
 {%- else -%}
   {{- include.item.text | escape -}}
 {%- endif -%}
+{%- for paper in include.item.papers -%}
+  <br>{% if paper.lead %}<strong>{{ paper.lead | escape }}:</strong> {% endif %}{{ paper.title | escape }}
+{%- endfor -%}

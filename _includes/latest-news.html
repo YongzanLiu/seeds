@@ -1,4 +1,4 @@
-{% assign featured_news = site.data.news | where: "featured", true | sort: "date" | reverse | slice: 0, 2 %}
+{% assign featured_news = site.data.news | where: "featured", true | sort: "date" | reverse | slice: 0, 5 %}
 {% if featured_news.size > 0 %}
 <div class="latest-news" aria-labelledby="latest-news-title">
   <div class="latest-news-heading">
